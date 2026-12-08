@@ -14,6 +14,7 @@ desktop.ini
 # Dependencies / build output (if tooling is added later)
 node_modules/
 dist/
+.wrangler/
 
 # Logs, env and temp files
 *.log

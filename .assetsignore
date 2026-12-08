@@ -1,0 +1,8 @@
+# Files in the repo that must not be served publicly by Cloudflare
+.git
+.gitignore
+.claude
+.wrangler
+node_modules
+README.md
+wrangler.jsonc

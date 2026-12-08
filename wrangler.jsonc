@@ -1,0 +1,13 @@
+// Cloudflare Workers deployment for the M.ASH website (static assets only).
+// Deploys to the existing "mash-dev" Worker: https://mash-dev.mashdevs.workers.dev/
+// Workers Builds runs `npx wrangler deploy` on every push to main.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mash-dev",
+  "compatibility_date": "2026-11-12",
+  "assets": {
+    "directory": "."
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
