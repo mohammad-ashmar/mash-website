@@ -779,6 +779,21 @@ body.menu-open { overflow: hidden; }
 
 .case-stage:hover .device img { transform: scale(1.035); }
 
+/* Browser frame inside a split spread, with a client-brand band behind it.
+   Dr. Smashed: the diagonal orange stripe from the brand's own ticker. */
+.case--press .device--browser { width: 90%; }
+.stage-band {
+  position: absolute;
+  z-index: -1;
+  left: -15%;
+  right: -15%;
+  top: 60%;
+  height: 19%;
+  background: var(--stage);
+  rotate: -7deg;
+  box-shadow: 0 0 60px color-mix(in oklab, var(--stage) 45%, transparent);
+}
+
 .case-body { max-width: 34rem; }
 .case-type { color: var(--muted); font-size: var(--fs-sm); font-weight: 500; }
 .case-title {
@@ -1207,6 +1222,12 @@ body.menu-open { overflow: hidden; }
     transition: scale 1300ms var(--ease-out), opacity 700ms var(--ease-out);
     transition-delay: 120ms;
   }
+  .motion-ready [data-reveal="stage"] .stage-band {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--ease-out) 350ms;
+  }
+  .motion-ready [data-reveal="stage"].is-in .stage-band { transform: none; }
   .motion-ready [data-reveal="stage"].is-in { clip-path: inset(0 0 0 0 round var(--r-lg)); }
   .motion-ready [data-reveal="stage"].is-in .device { scale: 1; opacity: 1; }
 
