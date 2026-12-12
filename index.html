@@ -2,393 +2,311 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M.ASH — Websites that move your business forward</title>
     <meta
       name="description"
-      content="M.ASH builds modern, professional websites that move your business forward. From business websites to landing pages and online stores, we turn your ideas into powerful digital experiences."
+      content="M.ASH designs and builds modern websites for businesses: business websites, landing pages, online stores and full-stack web apps. Your vision. Our code."
     />
+    <link rel="canonical" href="https://mash-dev.mashdevs.workers.dev/" />
+    <meta name="theme-color" content="#0D0F17" />
+    <meta name="color-scheme" content="dark" />
 
-    <meta name="theme-color" content="#15191B" />
-
-    <title>&lt;M.ASH/&gt; | Your Vision. Our Code.</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="M.ASH" />
+    <meta property="og:title" content="M.ASH — Websites that move your business forward" />
+    <meta
+      property="og:description"
+      content="Business websites, landing pages, online stores and full-stack web apps, designed and built by M.ASH."
     />
+    <meta property="og:url" content="https://mash-dev.mashdevs.workers.dev/" />
+    <meta property="og:image" content="https://mash-dev.mashdevs.workers.dev/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The M.ASH logo on a dark background" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="css/style.css" />
+    <!-- Fonts are self-hosted; preload the display face used by the hero -->
+    <link rel="preload" href="/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "M.ASH",
+        "slogan": "Your Vision. Our Code.",
+        "description": "Web design and development: business websites, landing pages, online stores and full-stack web apps.",
+        "url": "https://mash-dev.mashdevs.workers.dev/",
+        "logo": "https://mash-dev.mashdevs.workers.dev/assets/img/mash-logo-1280.png",
+        "image": "https://mash-dev.mashdevs.workers.dev/assets/og-image.jpg",
+        "email": "mailto:mohammadashmar238@gmail.com",
+        "telephone": "+96178839492",
+        "sameAs": ["https://www.instagram.com/mash_.dev/"],
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business websites" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing pages" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce websites" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full-stack web apps" } }
+        ]
+      }
+    </script>
   </head>
 
   <body>
-    <!-- ================= HEADER ================= -->
+    <!-- Icon sprite (replaces the Font Awesome webfont) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></g></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.52 14.96L2 22l5.2-1.48A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.88.9-3-.2-.31a8.2 8.2 0 1 1 6.88 3.76Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.37-2.94c-.25-.44.25-.4.72-1.34.08-.16.04-.3-.02-.43l-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.06-.1-.22-.16-.47-.28Z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+    </svg>
 
-    <header class="header">
-      <div class="container">
-        <a
-          href="YOUR_INSTAGRAM_URL"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="logo"
-          aria-label="M.ASH Instagram"
-        >
-          <span class="logo-bracket">&lt;</span>M.ASH<span class="logo-bracket"
-            >/&gt;</span
-          >
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" data-header>
+      <div class="wrap header-inner">
+        <a href="#home" class="wordmark" aria-label="M.ASH, back to top" translate="no">
+          <span class="br" aria-hidden="true">&lt;</span>M<span class="br">.</span>ASH<span class="br" aria-hidden="true">/&gt;</span>
         </a>
 
-        <nav class="navbar" aria-label="Main navigation">
-          <a href="#home">Home</a>
-
-          <a href="#services">Services</a>
-
-          <a href="#projects">Projects</a>
-
-          <a href="#about">About</a>
-
-          <a href="#process">Process</a>
-
-          <a href="#contact" class="nav-contact">
-            Let's Talk
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="#services" data-nav="services">Services</a></li>
+            <li><a href="#projects" data-nav="projects">Work</a></li>
+            <li><a href="#about" data-nav="about">Studio</a></li>
+            <li><a href="#process" data-nav="process">Process</a></li>
+            <li class="nav-cta-item">
+              <a href="#contact" class="nav-cta" data-nav="contact">
+                Let's talk
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+          </ul>
+          <div class="nav-foot">
+            <a href="mailto:mohammadashmar238@gmail.com">Email</a>
+            <a href="https://wa.me/96178839492" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
         </nav>
 
-        <button
-          class="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-        >
-          <i class="fa-solid fa-bars"></i>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
     </header>
 
-    <!-- ================= MAIN ================= -->
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <p class="hero-intro">Web design &amp; development studio</p>
 
-    <main>
-      <!-- ================= HERO SECTION ================= -->
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-br hero-br--open" aria-hidden="true">&lt;</span>
+            <span class="hl"><span class="hl-in">We build websites</span></span>
+            <span class="hl"><span class="hl-in">that move your</span></span>
+            <span class="hl"><span class="hl-in">business <span class="nw">forward.<span class="hero-br hero-br--close" aria-hidden="true">/&gt;</span></span></span></span>
+          </h1>
 
-      <section class="hero" id="home">
-        <div class="container">
-          <div class="hero-content">
-            <span class="section-label"> WEB DEVELOPMENT </span>
-
-            <h1>
-              We Build Websites That
-              <span>Move Your Business Forward.</span>
-            </h1>
-
-            <p>
+          <div class="hero-foot">
+            <p class="hero-lede">
               From business websites to online stores, we turn your ideas into
               powerful digital experiences.
             </p>
-
-            <div class="hero-buttons">
-              <a href="#contact" class="btn btn-primary">
-                Start a Project
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn--primary">
+                Start a project
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-
-              <a href="#projects" class="btn btn-secondary">
-                Explore Our Work
-              </a>
+              <a href="#projects" class="btn btn--ghost">See selected work</a>
             </div>
-          </div>
-
-          <div class="hero-visual">
-            <img src="assets/Neon Tech M.ASH Logo.png" alt="M.ASH logo" />
+            <a href="#services" class="scroll-cue" aria-label="Scroll to services">
+              <span class="scroll-cue-line" aria-hidden="true"></span>
+              <span aria-hidden="true">Scroll</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- ================= SERVICES SECTION ================= -->
-
-      <section class="services section-padding" id="services">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label"> WHAT WE DO </span>
-
-            <h2>Our Services</h2>
-
-            <p>Digital solutions designed to help your business grow.</p>
+      <!-- ================= SERVICES ================= -->
+      <section class="section services" id="services" aria-labelledby="services-title">
+        <div class="wrap grid">
+          <p class="rail" aria-hidden="true"><span>/</span>services</p>
+          <div class="section-head">
+            <h2 class="h2" id="services-title" data-split>What we build</h2>
+            <p class="section-lede">Digital solutions designed to help your business grow.</p>
           </div>
 
-          <div class="services-grid">
-            <!-- SERVICE 01 -->
-
-            <article class="service-card">
-              <div class="service-top">
-                <span class="service-number">01</span>
-
-                <i class="fa-solid fa-globe service-icon"></i>
-              </div>
-
-              <h3>Business Websites</h3>
-
-              <p>
+          <ul class="service-list" role="list">
+            <li class="service" data-reveal>
+              <h3 class="service-name">Business websites</h3>
+              <p class="service-desc">
                 Professional websites that establish your brand, showcase your
                 business and connect you with customers.
               </p>
-
-              <a href="#contact" class="service-link">
-                Discuss Your Project
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <a href="#contact" class="service-link" data-service="Business Website">
+                Discuss a business website
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-            </article>
-
-            <!-- SERVICE 02 -->
-
-            <article class="service-card">
-              <div class="service-top">
-                <span class="service-number">02</span>
-
-                <i class="fa-solid fa-layer-group service-icon"></i>
-              </div>
-
-              <h3>Landing Pages</h3>
-
-              <p>
+            </li>
+            <li class="service" data-reveal>
+              <h3 class="service-name">Landing pages</h3>
+              <p class="service-desc">
                 Focused, high-impact pages designed to promote products,
                 services and marketing campaigns.
               </p>
-
-              <a href="#contact" class="service-link">
-                Discuss Your Project
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <a href="#contact" class="service-link" data-service="Landing Page">
+                Discuss a landing page
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-            </article>
-
-            <!-- SERVICE 03 -->
-
-            <article class="service-card">
-              <div class="service-top">
-                <span class="service-number">03</span>
-
-                <i class="fa-solid fa-cart-shopping service-icon"></i>
-              </div>
-
-              <h3>E-commerce Websites</h3>
-
-              <p>
+            </li>
+            <li class="service" data-reveal>
+              <h3 class="service-name">E-commerce websites</h3>
+              <p class="service-desc">
                 Online stores that help businesses showcase their products and
                 sell online.
               </p>
-
-              <a href="#contact" class="service-link">
-                Discuss Your Project
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <a href="#contact" class="service-link" data-service="E-commerce Website">
+                Discuss an online store
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-            </article>
-
-            <!-- SERVICE 04 -->
-
-            <article class="service-card">
-              <div class="service-top">
-                <span class="service-number">04</span>
-
-                <i class="fa-solid fa-laptop-code service-icon"></i>
-              </div>
-
-              <h3>Full-Stack Apps</h3>
-
-              <p>
-                Full-Stack web applications that provide dynamic functionality
+            </li>
+            <li class="service" data-reveal>
+              <h3 class="service-name">Full-stack apps</h3>
+              <p class="service-desc">
+                Full-stack web applications that provide dynamic functionality
                 and interactive experiences.
               </p>
-
-              <a href="#contact" class="service-link">
-                Discuss Your Project
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <a href="#contact" class="service-link" data-service="Full-Stack Web Application">
+                Discuss a web app
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-            </article>
-          </div>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <!-- ================= PROJECTS SECTION ================= -->
-
-      <section class="projects section-padding" id="projects">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label"> OUR WORK </span>
-
-            <h2>Selected Projects</h2>
-
-            <p>
-              A collection of websites, ideas and digital experiences we've
-              brought to life.
+      <!-- ================= SELECTED WORK ================= -->
+      <section class="section work" id="projects" aria-labelledby="work-title">
+        <div class="wrap grid">
+          <p class="rail" aria-hidden="true"><span>/</span>work</p>
+          <div class="section-head">
+            <h2 class="h2" id="work-title" data-split>Selected work</h2>
+            <p class="section-lede">
+              Websites we've designed, built and launched for real businesses.
+              Each one is live. Open it and try it.
             </p>
           </div>
 
-          <!-- Project categories -->
+          <!-- Category filters are generated by js/index.js once projects span two or more categories -->
+          <div class="project-filters" data-filters hidden></div>
 
-          <div class="project-filters">
-            <button class="filter-btn active" data-filter="all">
-              All Projects
-            </button>
-
-            <button class="filter-btn" data-filter="websites">
-              Business Websites
-            </button>
-
-            <button class="filter-btn" data-filter="landing-pages">
-              Landing Pages
-            </button>
-
-            <button class="filter-btn" data-filter="e-commerce">
-              E-commerce
-            </button>
-
-            <button class="filter-btn" data-filter="full-stack">
-              Full-Stack Apps
-            </button>
-          </div>
-
-          <!-- Projects will be added here -->
-
-          <div class="projects-grid">
-            <!-- 3ND.KARIM WEBSITE -->
-            <article class="project-card" data-category="websites">
-              <div class="project-image">
-                <img
-                  src="assets/3nd-karim-website.jpeg"
-                  alt="3nd.karim restaurant website preview"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="project-info">
-                <span class="project-category"> Business Websites </span>
-
-                <h3>3nd.karim — Restaurant Website</h3>
-
-                <p>
+          <div class="cases" data-cases>
+            <!-- 3ND.KARIM -->
+            <article class="case" data-category="websites" style="--stage: #6b7a45" aria-labelledby="case-karim">
+              <a class="case-stage" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-reveal="stage">
+                <div class="device device--phone">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/3nd-karim-420.avif 420w, /assets/img/3nd-karim-600.avif 600w, /assets/img/3nd-karim-840.avif 840w" sizes="(min-width: 900px) 304px, 52vw" />
+                    <img src="/assets/img/3nd-karim-840.webp" srcset="/assets/img/3nd-karim-420.webp 420w, /assets/img/3nd-karim-600.webp 600w, /assets/img/3nd-karim-840.webp 840w" sizes="(min-width: 900px) 304px, 52vw" width="840" height="1412" loading="lazy" decoding="async" alt="The 3nd Karim restaurant website on a phone: a welcome headline, a short introduction and an Explore our menu button." />
+                  </picture>
+                </div>
+              </a>
+              <div class="case-body">
+                <p class="case-type">Restaurant website</p>
+                <h3 class="case-title" id="case-karim">3nd.karim</h3>
+                <p class="case-desc">
                   A modern restaurant website designed to showcase the menu,
                   support Arabic and English, and make customer ordering easier
                   through WhatsApp.
                 </p>
-
-                <div class="project-technologies">
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>JavaScript</span>
-                  <span>Responsive Design</span>
-                </div>
-
-                <a
-                  href="https://3nd-karim.mashdevs.workers.dev/"
-                  class="project-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Explore Website</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <dl class="case-meta">
+                  <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
+                  <div><dt>Languages</dt><dd>English, Arabic</dd></div>
+                  <div><dt>Highlight</dt><dd>Ordering through WhatsApp</dd></div>
+                </dl>
+                <a class="case-link" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener noreferrer">
+                  Visit the live site
+                  <span class="visually-hidden">: 3nd.karim (opens in a new tab)</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </a>
               </div>
             </article>
 
-            <!-- DERMA BEAUTY WEBSITE -->
-            <article class="project-card" data-category="websites">
-              <div class="project-image">
-                <img
-                  src="assets/derma-beauty-cover.jpg"
-                  alt="DERMA Beauty aesthetic clinic website preview"
-                  width="838"
-                  height="1600"
-                  style="object-position: center 82%"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="project-info">
-                <span class="project-category"> Business Websites </span>
-
-                <h3>DERMA Beauty — Aesthetic Clinic Website</h3>
-
-                <p>
-                  A premium multilingual website designed for an aesthetic and
-                  skincare clinic, featuring professional service
-                  presentations, doctor profiles, special offers, product and
-                  technology showcases, and an integrated WhatsApp booking
-                  experience.
+            <!-- DERMA BEAUTY -->
+            <article class="case" data-category="websites" style="--stage: #b4502f" aria-labelledby="case-derma">
+              <a class="case-stage" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-reveal="stage">
+                <div class="device device--phone">
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/derma-beauty-420.avif 420w, /assets/img/derma-beauty-600.avif 600w, /assets/img/derma-beauty-838.avif 838w" sizes="(min-width: 900px) 304px, 52vw" />
+                    <img src="/assets/img/derma-beauty-838.webp" srcset="/assets/img/derma-beauty-420.webp 420w, /assets/img/derma-beauty-600.webp 600w, /assets/img/derma-beauty-838.webp 838w" sizes="(min-width: 900px) 304px, 52vw" width="838" height="1600" loading="lazy" decoding="async" style="object-position: center 78%" alt="The DERMA Beauty clinic website on a phone: a booking button above a portrait of a serum being applied." />
+                  </picture>
+                </div>
+              </a>
+              <div class="case-body">
+                <p class="case-type">Aesthetic clinic website</p>
+                <h3 class="case-title" id="case-derma">DERMA Beauty</h3>
+                <p class="case-desc">
+                  A premium multilingual website for an aesthetic and skincare
+                  clinic, with professional service presentations, doctor
+                  profiles, special offers, product and technology showcases,
+                  and an integrated WhatsApp booking experience.
                 </p>
-
-                <div class="project-technologies">
-                  <span>React</span>
-                  <span>TypeScript</span>
-                  <span>Vite</span>
-                  <span>GSAP</span>
-                  <span>Responsive Design</span>
-                  <span>Multilingual (EN / FR / AR)</span>
-                </div>
-
-                <a
-                  href="https://dermabeauty.pages.dev/"
-                  class="project-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Explore Website</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <dl class="case-meta">
+                  <div><dt>Built with</dt><dd>React, TypeScript, Vite, GSAP</dd></div>
+                  <div><dt>Languages</dt><dd>English, French, Arabic</dd></div>
+                  <div><dt>Highlight</dt><dd>Booking through WhatsApp</dd></div>
+                </dl>
+                <a class="case-link" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener noreferrer">
+                  Visit the live site
+                  <span class="visually-hidden">: DERMA Beauty (opens in a new tab)</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </a>
               </div>
             </article>
 
-            <!-- QAHWA WEBSITE -->
-            <article class="project-card" data-category="websites">
-              <div class="project-image">
-                <img
-                  src="assets/qahwa-cover.jpg"
-                  alt="QAHWA coffee shop website preview"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="project-info">
-                <span class="project-category"> Business Websites </span>
-
-                <h3>QAHWA — Coffee Shop Website</h3>
-
-                <p>
+            <!-- QAHWA -->
+            <article class="case case--wide" data-category="websites" style="--stage: #8a5a34" aria-labelledby="case-qahwa">
+              <a class="case-stage" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-reveal="stage">
+                <div class="device device--browser">
+                  <div class="browser-bar"><span></span><span></span><span></span><em>qahwa-website.pages.dev</em></div>
+                  <picture>
+                    <source type="image/avif" srcset="/assets/img/qahwa-720.avif 720w, /assets/img/qahwa-1440.avif 1440w" sizes="(min-width: 1200px) 700px, (min-width: 900px) 58vw, 92vw" />
+                    <img src="/assets/img/qahwa-1440.webp" srcset="/assets/img/qahwa-720.webp 720w, /assets/img/qahwa-1440.webp 1440w" sizes="(min-width: 1200px) 700px, (min-width: 900px) 58vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The QAHWA coffee shop homepage: the headline More than coffee beside a photo of a latte with coffee beans." />
+                  </picture>
+                </div>
+              </a>
+              <div class="case-body">
+                <p class="case-type">Coffee shop website</p>
+                <h3 class="case-title" id="case-qahwa">QAHWA</h3>
+                <p class="case-desc">
                   A warm, editorial bilingual website for a coffee shop in
                   Nabatieh, Lebanon, presenting the full menu across ten
                   categories with prices, a featured signature drink, a photo
                   gallery and a direct link to the shop's Instagram.
                 </p>
-
-                <div class="project-technologies">
-                  <span>React</span>
-                  <span>TypeScript</span>
-                  <span>Vite</span>
-                  <span>Tailwind CSS</span>
-                  <span>Motion</span>
-                  <span>Responsive Design</span>
-                  <span>Bilingual (EN / AR)</span>
-                </div>
-
-                <a
-                  href="https://qahwa-website.pages.dev/"
-                  class="project-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Explore Website</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <dl class="case-meta">
+                  <div><dt>Built with</dt><dd>React, TypeScript, Vite, Tailwind CSS, Motion</dd></div>
+                  <div><dt>Languages</dt><dd>English, Arabic</dd></div>
+                  <div><dt>Highlight</dt><dd>Full menu in ten categories</dd></div>
+                </dl>
+                <a class="case-link" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener noreferrer">
+                  Visit the live site
+                  <span class="visually-hidden">: QAHWA (opens in a new tab)</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </a>
               </div>
             </article>
@@ -396,377 +314,226 @@
         </div>
       </section>
 
-      <!-- ================= WHY M.ASH SECTION ================= -->
-
-      <section class="about section-padding" id="about">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label"> WHY M.ASH </span>
-
-            <h2>More Than Just a Website.</h2>
-
-            <p>
+      <!-- ================= STUDIO / WHY M.ASH ================= -->
+      <section class="section studio" id="about" aria-labelledby="studio-title">
+        <div class="wrap grid">
+          <p class="rail" aria-hidden="true"><span>/</span>studio</p>
+          <div class="studio-copy">
+            <h2 class="h2" id="studio-title" data-split>More than just a website.</h2>
+            <p class="section-lede">
               We focus on creating digital experiences that make a difference
-              for your business.
+              for your business: designed around who you are, built to work on
+              every screen.
             </p>
+
+            <ul class="principles" role="list">
+              <li data-reveal>
+                <h3>Modern &amp; responsive</h3>
+                <p>Beautiful and consistent experiences across desktop, tablet and mobile devices.</p>
+              </li>
+              <li data-reveal>
+                <h3>Tailored solutions</h3>
+                <p>Every website is designed around your business, identity and goals.</p>
+              </li>
+              <li data-reveal>
+                <h3>Performance &amp; quality</h3>
+                <p>Clean development focused on performance, usability and quality.</p>
+              </li>
+              <li data-reveal>
+                <h3>Clear communication</h3>
+                <p>A straightforward and collaborative process from beginning to launch.</p>
+              </li>
+            </ul>
           </div>
 
-          <div class="about-grid">
-            <article class="about-card">
-              <div class="about-icon">
-                <i class="fa-solid fa-display"></i>
-              </div>
+          <figure class="studio-figure" data-reveal="figure">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/mash-logo-640.avif 640w, /assets/img/mash-logo-1280.avif 1280w" sizes="(min-width: 900px) 440px, 84vw" />
+              <img class="studio-logo" src="/assets/img/mash-logo-1280.webp" srcset="/assets/img/mash-logo-640.webp 640w, /assets/img/mash-logo-1280.webp 1280w" sizes="(min-width: 900px) 440px, 84vw" width="1280" height="221" loading="lazy" decoding="async" alt="M.ASH logo" />
+            </picture>
+            <pre class="code" translate="no" aria-label="Your vision, our code: a short code snippet describing how M.ASH works"><code><span class="tk-k">const</span> <span class="tk-v">project</span> = {
+  <span class="tk-p">vision</span>: <span class="tk-s">"yours"</span>,
+  <span class="tk-p">code</span>: <span class="tk-s">"ours"</span>,
+  <span class="tk-p">responsive</span>: <span class="tk-b">true</span>,
+  <span class="tk-p">builtAround</span>: [<span class="tk-s">"your brand"</span>, <span class="tk-s">"your goals"</span>],
+};
 
-              <h3>Modern & Responsive</h3>
-
-              <p>
-                Beautiful and consistent experiences across desktop, tablet and
-                mobile devices.
-              </p>
-            </article>
-
-            <article class="about-card">
-              <div class="about-icon">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-
-              <h3>Tailored Solutions</h3>
-
-              <p>
-                Every website is designed around your business, identity and
-                goals.
-              </p>
-            </article>
-
-            <article class="about-card">
-              <div class="about-icon">
-                <i class="fa-solid fa-gauge-high"></i>
-              </div>
-
-              <h3>Performance & Quality</h3>
-
-              <p>
-                Clean development focused on performance, usability and quality.
-              </p>
-            </article>
-
-            <article class="about-card">
-              <div class="about-icon">
-                <i class="fa-solid fa-comments"></i>
-              </div>
-
-              <h3>Clear Communication</h3>
-
-              <p>
-                A straightforward and collaborative process from beginning to
-                launch.
-              </p>
-            </article>
-          </div>
+<span class="tk-k">await</span> <span class="tk-f">launch</span>(<span class="tk-v">project</span>);<span class="caret" aria-hidden="true"></span></code></pre>
+          </figure>
         </div>
       </section>
 
-      <!-- ================= PROCESS SECTION ================= -->
-
-      <section class="process section-padding" id="process">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label"> HOW WE WORK </span>
-
-            <h2>Our Process</h2>
-
-            <p>
-              A simple and transparent process that turns your idea into
-              reality.
+      <!-- ================= PROCESS ================= -->
+      <section class="section process" id="process" aria-labelledby="process-title">
+        <div class="wrap grid">
+          <p class="rail" aria-hidden="true"><span>/</span>process</p>
+          <div class="section-head">
+            <h2 class="h2" id="process-title" data-split>How we work</h2>
+            <p class="section-lede">
+              A simple and transparent process that turns your idea into reality.
             </p>
           </div>
 
-          <div class="process-grid">
-            <article class="process-card">
-              <span class="process-number">01</span>
-
+          <ol class="steps" data-steps>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
               <h3>Discovery</h3>
-
               <p>We understand your business, goals and vision.</p>
-            </article>
-
-            <article class="process-card">
-              <span class="process-number">02</span>
-
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
               <h3>Design</h3>
-
               <p>We create a website concept that reflects your brand.</p>
-            </article>
-
-            <article class="process-card">
-              <span class="process-number">03</span>
-
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
               <h3>Development</h3>
-
               <p>We transform the approved design into a functional website.</p>
-            </article>
-
-            <article class="process-card">
-              <span class="process-number">04</span>
-
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">04</span>
               <h3>Launch</h3>
-
               <p>We test, finalize and publish your new website.</p>
-            </article>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <!-- ================= CONTACT SECTION ================= -->
-
-      <section class="contact section-padding" id="contact">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label"> GET IN TOUCH </span>
-
-            <h2>Have a Project in Mind?</h2>
-
-            <p>Tell us about your idea. Let's turn it into something great.</p>
+      <!-- ================= CONTACT ================= -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="wrap grid">
+          <p class="rail" aria-hidden="true"><span>/</span>contact</p>
+          <div class="section-head">
+            <h2 class="h2 h2--xl" id="contact-title" data-split>Have a project in mind?</h2>
+            <p class="section-lede">Tell us about your idea. Let's turn it into something great.</p>
           </div>
 
-          <div class="contact-content">
-            <!-- CONTACT FORM -->
-
-            <form class="contact-form" id="contact-form">
-              <div class="form-group">
-                <label for="name"> Full Name </label>
-
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Your full name"
-                  autocomplete="name"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="email"> Email Address </label>
-
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="Your email address"
-                  autocomplete="email"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="business"> Business Name </label>
-
-                <input
-                  type="text"
-                  id="business"
-                  name="business"
-                  placeholder="Your business name"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="service"> Required Service </label>
-
-                <select id="service" name="service" required>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error" />
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="email-error" />
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="business">Business name <span class="optional">(optional)</span></label>
+              <input type="text" id="business" name="business" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="service">Required service</label>
+              <div class="select">
+                <select id="service" name="service" required aria-describedby="service-error">
                   <option value="" disabled selected>Select a service</option>
-
-                  <option value="Business Website">Business Website</option>
-
-                  <option value="Landing Page">Landing Page</option>
-
-                  <option value="E-commerce Website">E-commerce Website</option>
-
-                  <option value="Full-stack app">Full-Stack app</option>
+                  <option value="Business Website">Business website</option>
+                  <option value="Landing Page">Landing page</option>
+                  <option value="E-commerce Website">E-commerce website</option>
+                  <option value="Full-Stack Web Application">Full-stack web app</option>
                 </select>
               </div>
-
-              <div class="form-group full-width">
-                <label for="message"> Project Description </label>
-
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="6"
-                  placeholder="Tell us about your project, goals and ideas..."
-                  required
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary">
-                Send Inquiry
-
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </button>
-            </form>
-
-            <!-- DIRECT CONTACT -->
-
-            <div class="contact-direct">
-              <h3>Prefer a Direct Conversation?</h3>
-
-              <p>Reach out through any of our communication channels.</p>
-
-              <a
-                href="mailto:mohammadashmar238@gmail.com"
-                class="contact-method"
-              >
-                <i class="fa-solid fa-envelope"></i>
-
-                <span>
-                  <strong>Email</strong>
-                  <small>Send us an email</small>
-                </span>
-
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-
-              <a
-                href="https://wa.me/96178839492"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-method"
-              >
-                <i class="fa-brands fa-whatsapp"></i>
-
-                <span>
-                  <strong>WhatsApp</strong>
-                  <small>Let's talk about your project</small>
-                </span>
-
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-
-              <a
-                href="YOUR_INSTAGRAM_URL"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-method"
-              >
-                <i class="fa-brands fa-instagram"></i>
-
-                <span>
-                  <strong>Instagram</strong>
-                  <small>Follow M.ASH</small>
-                </span>
-
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
+              <p class="field-error" id="service-error" aria-live="polite"></p>
             </div>
-          </div>
+            <div class="field field--full">
+              <label for="message">Project description</label>
+              <textarea id="message" name="message" rows="5" required aria-describedby="message-error message-hint"></textarea>
+              <p class="field-hint" id="message-hint">Your goals, your audience, any sites you like.</p>
+              <p class="field-error" id="message-error" aria-live="polite"></p>
+            </div>
+            <div class="form-actions field--full">
+              <button type="submit" class="btn btn--primary" value="email">
+                Send by email
+                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+              </button>
+              <button type="submit" class="btn btn--ghost" value="whatsapp">
+                Send on WhatsApp
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              </button>
+              <p class="form-note">Both open your own app with your message ready to send.</p>
+            </div>
+          </form>
+
+          <aside class="channels" aria-labelledby="channels-title">
+            <h3 id="channels-title">Prefer a direct conversation?</h3>
+            <ul role="list">
+              <li>
+                <a href="mailto:mohammadashmar238@gmail.com" class="channel">
+                  <svg class="icon icon--lg" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span><strong>Email</strong><small>mohammadashmar238@gmail.com</small></span>
+                  <svg class="icon channel-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/96178839492" target="_blank" rel="noopener noreferrer" class="channel">
+                  <svg class="icon icon--lg" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+                  <span><strong>WhatsApp</strong><small>Let's talk about your project</small></span>
+                  <svg class="icon channel-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener noreferrer" class="channel">
+                  <svg class="icon icon--lg" aria-hidden="true"><use href="#i-instagram" /></svg>
+                  <span><strong>Instagram</strong><small>@mash_.dev</small></span>
+                  <svg class="icon channel-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+            </ul>
+          </aside>
         </div>
       </section>
     </main>
 
     <!-- ================= FOOTER ================= -->
-
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-main">
-          <!-- BRAND -->
-
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
           <div class="footer-brand">
-            <a
-              href="https://www.instagram.com/mash_.dev?dlrf=dXpuankzMzlsMzU5&utm_source=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="logo"
-              aria-label="M.ASH Instagram"
-            >
-              <span class="logo-bracket">&lt;</span>M.ASH<span
-                class="logo-bracket"
-                >/&gt;</span
-              >
-            </a>
-
-            <p>Your Vision. Our Code.</p>
-
-            <span>
-              Building digital experiences that move businesses forward.
-            </span>
+            <p class="footer-tagline">Your Vision. Our Code.</p>
+            <p>Building digital experiences that move businesses forward.</p>
           </div>
-
-          <!-- QUICK LINKS -->
-
-          <div class="footer-column">
-            <h4>Explore</h4>
-
-            <a href="#home">Home</a>
-            <br />
-
-            <a href="#services">Services</a>
-            <br />
-
-            <a href="#projects">Projects</a>
-            <br />
-
-            <a href="#about">About</a>
-            <br />
-
-            <a href="#process">Our Process</a>
+          <nav class="footer-col" aria-label="Footer">
+            <h2>Explore</h2>
+            <ul role="list">
+              <li><a href="#services">Services</a></li>
+              <li><a href="#projects">Work</a></li>
+              <li><a href="#about">Studio</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="footer-col">
+            <h2>Services</h2>
+            <ul role="list">
+              <li><a href="#services">Business websites</a></li>
+              <li><a href="#services">Landing pages</a></li>
+              <li><a href="#services">E-commerce websites</a></li>
+              <li><a href="#services">Full-stack apps</a></li>
+            </ul>
           </div>
-
-          <!-- SERVICES LINKS -->
-
-          <div class="footer-column">
-            <h4>Services</h4>
-
-            <a href="#services"> Business Websites </a>
-            <br />
-
-            <a href="#services"> Landing Pages </a>
-            <br />
-
-            <a href="#services"> E-commerce Websites </a>
-            <br />
-
-            <a href="#services"> Full-Stack Apps </a>
-          </div>
-
-          <!-- CONTACT LINKS -->
-
-          <div class="footer-column">
-            <h4>Connect</h4>
-
-            <a href="mailto:mohammadashmar238@gmail.com"> Email </a>
-            <br />
-
-            <a
-              href="https://wa.me/96178839492"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp
-            </a>
-            <br />
-
-            <a
-              href="https://www.instagram.com/mash_.dev?dlrf=dXpuankzMzlsMzU5&utm_source=qr"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
+          <div class="footer-col">
+            <h2>Connect</h2>
+            <ul role="list">
+              <li><a href="mailto:mohammadashmar238@gmail.com">Email</a></li>
+              <li><a href="https://wa.me/96178839492" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
           </div>
         </div>
 
-        <!-- FOOTER BOTTOM -->
+        <p class="footer-mark" aria-hidden="true" translate="no"><span class="br">&lt;</span>M<span class="br">.</span>ASH<span class="br">/&gt;</span></p>
 
         <div class="footer-bottom">
-          <p>&copy; 2026 M.ASH. All rights reserved.</p>
-
-          <span> Your Vision. Our Code. </span>
+          <p>&copy; <span data-year>2026</span> M.ASH. All rights reserved.</p>
+          <a href="#home" class="to-top">Back to top
+            <svg class="icon icon--up" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
         </div>
       </div>
     </footer>
 
-    <!-- ================= JAVASCRIPT ================= -->
-
-    <script src="js/index.js"></script>
+    <script src="/js/index.js" defer></script>
   </body>
 </html>
