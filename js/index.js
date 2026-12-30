@@ -179,52 +179,109 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Project filters — rendered only when projects span 2+ categories
+     6. Projects — newest first, category filters, search by name
   ------------------------------------------------------------------ */
-  const filterBar = document.querySelector("[data-filters]");
-  const cases = [...document.querySelectorAll("[data-cases] .case")];
-  const CATEGORY_LABELS = {
-    websites: "Business websites",
-    "landing-pages": "Landing pages",
-    "e-commerce": "E-commerce",
-    "full-stack": "Full-stack apps",
-  };
-  const counts = cases.reduce((acc, c) => {
-    acc[c.dataset.category] = (acc[c.dataset.category] || 0) + 1;
-    return acc;
-  }, {});
+  const caseList = document.querySelector("[data-cases]");
+  const projectTools = document.querySelector("[data-project-tools]");
 
-  if (filterBar && Object.keys(counts).length > 1) {
-    filterBar.setAttribute("role", "group");
-    filterBar.setAttribute("aria-label", "Filter projects by category");
-    const makeBtn = (key, label, count) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "filter-btn";
-      btn.dataset.filter = key;
-      btn.setAttribute("aria-pressed", String(key === "all"));
-      btn.innerHTML = `${label}<sup>${count}</sup>`;
-      return btn;
+  if (caseList && projectTools) {
+    // Sort by launch date; ISO dates compare as text, undated projects go last
+    const launched = (c) => c.dataset.launched || "";
+    const inMarkup = [...caseList.querySelectorAll(".case")];
+    const cases = [...inMarkup].sort((a, b) => (launched(a) < launched(b) ? 1 : launched(a) > launched(b) ? -1 : 0));
+    if (cases.some((c, i) => c !== inMarkup[i])) caseList.append(...cases);
+
+    // "SO CHEESY", "so-cheesy" and "socheesy" are all the same name
+    const normalise = (s) => s.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const names = new Map(cases.map((c) => [c, normalise(c.querySelector(".case-title").textContent)]));
+
+    const filterBar = projectTools.querySelector("[data-filters]");
+    const searchOpen = projectTools.querySelector("[data-search-open]");
+    const searchField = projectTools.querySelector("[data-search-field]");
+    const searchInput = projectTools.querySelector("[data-search-input]");
+    const searchStatus = projectTools.querySelector("[data-search-status]");
+    const emptyState = document.querySelector("[data-cases-empty]");
+    let category = "all";
+
+    // A project shows only when it matches both the category and the search
+    const applyFilters = () => {
+      const typed = searchInput.value.trim();
+      const query = normalise(typed);
+      let shown = 0;
+      cases.forEach((c) => {
+        const match = (category === "all" || c.dataset.category === category) && names.get(c).includes(query);
+        c.hidden = !match;
+        c.classList.add("is-in");
+        if (match) shown += 1;
+      });
+      emptyState.hidden = shown > 0;
+      emptyState.querySelector("[data-search-query]").textContent = `\u201c${typed}\u201d`;
+      searchStatus.textContent = !typed ? "" : shown ? `${shown} ${shown === 1 ? "project" : "projects"} found` : "No projects found";
     };
-    filterBar.appendChild(makeBtn("all", "All projects", cases.length));
-    Object.keys(CATEGORY_LABELS).forEach((key) => {
-      if (counts[key]) filterBar.appendChild(makeBtn(key, CATEGORY_LABELS[key], counts[key]));
-    });
-    filterBar.hidden = false;
 
-    filterBar.addEventListener("click", (event) => {
-      const btn = event.target.closest(".filter-btn");
-      if (!btn) return;
-      const selected = btn.dataset.filter;
-      filterBar.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      const apply = () =>
-        cases.forEach((c) => {
-          c.hidden = !(selected === "all" || c.dataset.category === selected);
-          c.classList.add("is-in");
-        });
-      if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply);
-      else apply();
+    const setSearch = (open) => {
+      searchOpen.hidden = open;
+      searchField.hidden = !open;
+      searchOpen.setAttribute("aria-expanded", String(open));
+      if (!open && searchInput.value) {
+        searchInput.value = "";
+        applyFilters();
+      }
+      (open ? searchInput : searchOpen).focus({ preventScroll: true });
+    };
+
+    searchOpen.addEventListener("click", () => setSearch(true));
+    projectTools.querySelector("[data-search-close]").addEventListener("click", () => setSearch(false));
+    searchInput.addEventListener("input", applyFilters);
+    searchField.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setSearch(false);
+      } else if (event.key === "Enter" && event.target === searchInput) {
+        searchInput.blur(); // results are already live; this closes the phone keyboard
+      }
     });
+    projectTools.hidden = false;
+
+    // Category filters — rendered only when projects span 2+ categories
+    const CATEGORY_LABELS = {
+      websites: "Business websites",
+      "landing-pages": "Landing pages",
+      "e-commerce": "E-commerce",
+      "full-stack": "Full-stack apps",
+    };
+    const counts = cases.reduce((acc, c) => {
+      acc[c.dataset.category] = (acc[c.dataset.category] || 0) + 1;
+      return acc;
+    }, {});
+
+    if (Object.keys(counts).length > 1) {
+      filterBar.setAttribute("role", "group");
+      filterBar.setAttribute("aria-label", "Filter projects by category");
+      const makeBtn = (key, label, count) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn";
+        btn.dataset.filter = key;
+        btn.setAttribute("aria-pressed", String(key === "all"));
+        btn.innerHTML = `${label}<sup>${count}</sup>`;
+        return btn;
+      };
+      filterBar.appendChild(makeBtn("all", "All projects", cases.length));
+      Object.keys(CATEGORY_LABELS).forEach((key) => {
+        if (counts[key]) filterBar.appendChild(makeBtn(key, CATEGORY_LABELS[key], counts[key]));
+      });
+      filterBar.hidden = false;
+
+      filterBar.addEventListener("click", (event) => {
+        const btn = event.target.closest(".filter-btn");
+        if (!btn) return;
+        category = btn.dataset.filter;
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(applyFilters);
+        else applyFilters();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------

@@ -669,11 +669,20 @@ body.menu-open { overflow: hidden; }
 /* ==========================================================================
    Selected work — case-study spreads
    ========================================================================== */
+.work .section-head { margin-bottom: var(--s-7); }
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+.project-tools[hidden],
+.project-filters[hidden] { display: none; }
 .project-filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
-  margin-bottom: var(--s-7);
 }
 .filter-btn {
   min-height: 44px;
@@ -689,7 +698,93 @@ body.menu-open { overflow: hidden; }
 .filter-btn[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 .filter-btn sup { margin-left: 0.3em; font-size: 0.75em; }
 
-.cases { display: grid; gap: clamp(var(--s-9), 10vw, 11rem); }
+/* Search: a pill button that opens into a field of the same height */
+.project-search { flex: 0 1 22rem; min-width: 0; }
+.project-filters:not([hidden]) + .project-search { margin-left: auto; }
+.search-open,
+.search-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+}
+.search-open {
+  padding: 0 var(--s-5);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: border-color var(--d-fast) var(--ease-out);
+}
+.search-open:hover { border-color: var(--text); }
+.search-open:focus-visible { border-radius: var(--r-pill); }
+.search-open .icon,
+.search-field > .icon { color: var(--lime); }
+.search-open[hidden],
+.search-field[hidden] { display: none; }
+.project-filters:not([hidden]) + .project-search .search-open { float: right; }
+
+.search-field {
+  display: flex;
+  width: 100%;
+  padding-left: var(--s-5);
+  background: var(--ink-2);
+}
+.search-field:focus-within { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
+.search-field:has(.search-close:focus-visible) { border-color: var(--line-strong); box-shadow: none; }
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.search-field input:focus-visible { outline: 0; } /* the pill carries the focus ring */
+.search-field input::placeholder { color: var(--muted); opacity: 1; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color var(--d-fast) var(--ease-out);
+}
+.search-close:hover { color: var(--text); }
+.search-close:focus-visible { outline-offset: -4px; border-radius: 50%; }
+
+.cases-empty {
+  padding: var(--s-8) var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--ink-2), var(--ink-3));
+  color: var(--muted);
+  text-align: center;
+}
+.cases-empty[hidden] { display: none; }
+.cases-empty-title {
+  margin-bottom: var(--s-3);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.cases-empty-query { color: var(--text); overflow-wrap: anywhere; }
+
+@media (max-width: 639px) {
+  .project-search { flex-basis: 100%; }
+  .project-filters:not([hidden]) + .project-search .search-open { float: none; }
+}
+
+.cases { display: grid; gap: clamp(var(--s-9), 10vw, 11rem); overflow-anchor: none; }
 
 .case {
   display: grid;
@@ -833,8 +928,9 @@ body.menu-open { overflow: hidden; }
   .case { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .case-stage { grid-column: 1 / 7; }
   .case-body { grid-column: 7 / -1; }
-  .case:nth-child(even of :not([hidden])) .case-stage { grid-column: 5 / -1; grid-row: 1; }
-  .case:nth-child(even of :not([hidden])) .case-body { grid-column: 1 / 5; grid-row: 1; }
+  /* split spreads alternate sides, whatever order or filter is applied */
+  .case:nth-child(even of :not([hidden], .case--wide)) .case-stage { grid-column: 5 / -1; grid-row: 1; }
+  .case:nth-child(even of :not([hidden], .case--wide)) .case-body { grid-column: 1 / 5; grid-row: 1; }
 
   /* the wide (desktop screenshot) case breaks the rhythm: full-bleed stage */
   .case--wide.case .case-stage { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 8.4; }
@@ -1199,6 +1295,9 @@ body.menu-open { overflow: hidden; }
   .motion-ready .is-in[data-reveal] > * { opacity: 1; transform: none; }
   .motion-ready .service.is-in .service-name { transition: transform var(--d-ui) var(--ease-out), color var(--d-fast) var(--ease-out), opacity var(--d-ui) var(--ease-out); }
 
+  /* Project search: the pill opens from the button's width */
+  .search-field { animation: search-open var(--d-ui) var(--ease-out); }
+
   /* Case stages: clip-path opens like a viewport being resized */
   .motion-ready [data-reveal="stage"] {
     clip-path: inset(9% 7% 9% 7% round var(--r-lg));
@@ -1253,6 +1352,10 @@ body.menu-open { overflow: hidden; }
   }
 }
 
+@keyframes search-open {
+  from { clip-path: inset(0 65% 0 0 round var(--r-pill)); }
+  to { clip-path: inset(0 0 0 0 round var(--r-pill)); }
+}
 @keyframes blink { 50% { opacity: 0; } }
 
 /* Scroll-linked depth where the browser supports scroll-driven animations.

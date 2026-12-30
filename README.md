@@ -38,6 +38,7 @@ npx serve .
 Copy an existing `<article class="case">` inside `[data-cases]` in `index.html` and set:
 
 - `data-category` — one of `websites`, `landing-pages`, `e-commerce`, `full-stack`. Category filter buttons appear automatically once projects span two or more categories.
+- `data-launched` — the project's launch date (first production deployment), `YYYY-MM-DD`. Projects are sorted newest first by this date automatically; undated projects go last.
 - `style="--stage: #hex"` — a colour from the client's own brand, used as the soft glow behind the device.
 - Device frame: `device--phone` for portrait/mobile screenshots, `device--browser` (plus `case--wide` on the article) for 16:10 desktop screenshots.
 - Images: put the original in `assets/`, then export AVIF + WebP variants to `assets/img/` (phone: 420/600/840 wide; desktop: 720/1440 wide) and keep `width`/`height` on the `<img>`.
