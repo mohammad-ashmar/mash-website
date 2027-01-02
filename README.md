@@ -1,6 +1,6 @@
 # M.ASH Website
 
-Official website for **M.ASH** — *Your Vision. Our Code.* A static, dependency-free site presenting M.ASH's services, selected work, studio principles, process and contact options.
+Official website for **M.ASH** — *Your Vision. Our Code.* A static site with no build step presenting M.ASH's services, selected work, studio principles, process and contact options.
 
 Live: https://mash-dev.mashdevs.workers.dev/ (Cloudflare Worker `mash-dev`, deployed by Workers Builds on every push to `main`).
 
@@ -11,6 +11,8 @@ index.html            Page markup (all sections, SEO meta, JSON-LD)
 404.html              Not-found page (wired via wrangler.jsonc)
 css/style.css         Design tokens, layout, components, motion
 js/index.js           Header, mobile menu, scroll reveals, filters, contact form
+js/motion.js          Scroll- and pointer-linked motion (GSAP); optional layer
+js/vendor/            Self-hosted GSAP 3.15.1 + ScrollTrigger
 fonts/                Self-hosted variable fonts (Unbounded, Instrument Sans — SIL OFL)
 assets/img/           Optimised AVIF/WebP images used by the page
 assets/               Original source images, OG image
