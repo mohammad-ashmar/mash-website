@@ -36,7 +36,7 @@
     <link rel="preload" href="/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="/css/style.css?v=20261230" />
+    <link rel="stylesheet" href="/css/style.css?v=20270103" />
 
     <script type="application/ld+json">
       {
@@ -116,12 +116,24 @@
         <div class="wrap hero-inner">
           <p class="hero-intro">Web design &amp; development studio</p>
 
-          <h1 class="hero-title" id="hero-title">
-            <span class="hero-br hero-br--open" aria-hidden="true">&lt;</span>
-            <span class="hl"><span class="hl-in">We build websites</span></span>
-            <span class="hl"><span class="hl-in">that move your</span></span>
-            <span class="hl"><span class="hl-in">business <span class="nw">forward.<span class="hero-br hero-br--close" aria-hidden="true">/&gt;</span></span></span></span>
-          </h1>
+          <div class="hero-stage">
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-br hero-br--open" aria-hidden="true">&lt;</span>
+              <span class="hl"><span class="hl-in">We build websites</span></span>
+              <span class="hl"><span class="hl-in">that move your</span></span>
+              <span class="hl"><span class="hl-in">business <span class="nw">forward.<span class="hero-br hero-br--close" aria-hidden="true">/&gt;</span></span></span></span>
+            </h1>
+
+            <div class="founder">
+              <p class="founder-lead">M.ASH is founded and developed by</p>
+              <a class="signature" href="https://my-portfolio.mashdevs.workers.dev/" target="_blank" rel="noopener">
+                <span translate="no">Mohammad Mahdi Ashmar</span>
+                <span class="visually-hidden">: personal portfolio (opens in a new tab)</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <p class="founder-role">— Founder &amp; Web Developer</p>
+            </div>
+          </div>
 
           <div class="hero-foot">
             <p class="hero-lede">
@@ -580,44 +592,33 @@
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
       <div class="wrap">
-        <div class="footer-grid">
+        <div class="footer-main">
           <div class="footer-brand">
+            <p class="footer-mark" translate="no"><span class="br" aria-hidden="true">&lt;</span><span class="footer-name">M<span class="br">.</span>ASH</span><span class="br" aria-hidden="true">/&gt;</span></p>
             <p class="footer-tagline">Your Vision. Our Code.</p>
-            <p>Building digital experiences that move businesses forward.</p>
           </div>
-          <nav class="footer-col" aria-label="Footer">
-            <h2>Explore</h2>
-            <ul role="list">
-              <li><a href="#services">Services</a></li>
-              <li><a href="#projects">Work</a></li>
-              <li><a href="#about">Studio</a></li>
-              <li><a href="#process">Process</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </nav>
-          <div class="footer-col">
-            <h2>Services</h2>
-            <ul role="list">
-              <li><a href="#services">Business websites</a></li>
-              <li><a href="#services">Landing pages</a></li>
-              <li><a href="#services">E-commerce websites</a></li>
-              <li><a href="#services">Full-stack apps</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h2>Connect</h2>
-            <ul role="list">
+
+          <div class="footer-group">
+            <h2 id="footer-contact">Get in touch</h2>
+            <ul class="footer-links" role="list" aria-labelledby="footer-contact">
               <li><a href="mailto:mohammadashmar238@gmail.com">Email</a></li>
               <li><a href="https://wa.me/96178839492" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             </ul>
           </div>
+
+          <div class="footer-group">
+            <a class="signature signature--sm" href="https://my-portfolio.mashdevs.workers.dev/" target="_blank" rel="noopener">
+              <span translate="no">Mohammad Mahdi Ashmar</span>
+              <span class="visually-hidden">: personal portfolio (opens in a new tab)</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <p class="founder-role">— Founder &amp; Web Developer</p>
+          </div>
         </div>
 
-        <p class="footer-mark" aria-hidden="true" translate="no"><span class="br">&lt;</span>M<span class="br">.</span>ASH<span class="br">/&gt;</span></p>
-
         <div class="footer-bottom">
-          <p>&copy; <span data-year>2026</span> M.ASH. All rights reserved.</p>
+          <p>&copy; <span data-year>2027</span> M.ASH. All rights reserved.</p>
           <a href="#home" class="to-top">Back to top
             <svg class="icon icon--up" aria-hidden="true"><use href="#i-arrow" /></svg>
           </a>
@@ -626,5 +627,8 @@
     </footer>
 
     <script src="/js/index.js?v=20261230" defer></script>
+    <script src="/js/vendor/gsap.min.js?v=3.15.1" defer></script>
+    <script src="/js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+    <script src="/js/motion.js?v=20270103" defer></script>
   </body>
 </html>
